@@ -1,0 +1,56 @@
+{
+  "name": "serbian-slug-translit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Serbian Cyrillic ↔ Latin transliterator and SEO slug generator with TypeScript types, digraph handling, and HTML preservation.",
+  "keywords": [
+    "serbian",
+    "cyrillic",
+    "latin",
+    "transliteration",
+    "translit",
+    "slug",
+    "slugify",
+    "seo",
+    "srpski",
+    "cirilica",
+    "latinica",
+    "typescript"
+  ],
+  "homepage": "https://github.com/dusanpudar/serbian-slug-translit#readme",
+  "bugs": {
+    "url": "https://github.com/dusanpudar/serbian-slug-translit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dusanpudar/serbian-slug-translit.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Dušan Pudar",
+    "url": "https://pudar.me"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node --test test/index.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
