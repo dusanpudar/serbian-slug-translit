@@ -1,26 +1,30 @@
-# serbian-slug-translit
+<div align="center">
 
-[![CI](https://github.com/dusanpudar/serbian-slug-translit/actions/workflows/ci.yml/badge.svg)](https://github.com/dusanpudar/serbian-slug-translit/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<img src=".github/assets/header.svg" width="880" alt="dusan@pudar.me terminal preview for serbian-slug-translit">
 
-Zero-dependency Serbian Cyrillic ↔ Latin transliterator and SEO slug generator with TypeScript definitions, dual ESM/CJS exports, smart digraph handling, and HTML preservation.
+<br><br>
 
-## Features
+[![GitHub Repo](https://img.shields.io/badge/github-serbian--slug--translit-c5f467?style=for-the-badge&labelColor=17191c&logo=github&logoColor=c5f467)](https://github.com/dusanpudar/serbian-slug-translit)
+[![CI](https://img.shields.io/github/actions/workflow/status/dusanpudar/serbian-slug-translit/ci.yml?branch=main&style=for-the-badge&labelColor=17191c&color=c5f467&label=tests)](https://github.com/dusanpudar/serbian-slug-translit/actions/workflows/ci.yml)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-c5f467?style=for-the-badge&labelColor=17191c)](package.json)
+[![Built by pudar.me](https://img.shields.io/badge/built%20by-pudar.me-c5f467?style=for-the-badge&labelColor=17191c)](https://pudar.me/)
 
-- **Zero dependencies** — pure ES module + CommonJS + TypeScript `.d.ts`
-- **Accurate digraphs** — `Љ/Њ/Џ` smartly convert to `Lj/Nj/Dž` in title case and `LJ/NJ/DŽ` in all-caps (`Љубљана` → `Ljubljana`, `ЉУБЉАНА` → `LJUBLJANA`)
-- **Non-digraph Latin exceptions** — handles words like `injekcija`, `konjugacija`, `nadživeti`, `podžanr` (`nj`/`dž` stay separate)
-- **HTML-safe** — `preserveHtml: true` skips `<tags>` and `&entities;`
-- **SEO `slugify()`** — converts both Cyrillic and Latin Serbian text (`đ → dj`, `č/ć → c`, `š → s`, `ž → z`)
-- **`detectScript()`** — detects `"cyrillic"`, `"latin"`, `"mixed"`, or `"neutral"`
+</div>
 
-## Installation
+---
 
-```bash
-npm install serbian-slug-translit
+## `$ cat features.md`
+
+```diff
++ Zero runtime dependencies — dual ESM + CommonJS + TypeScript (.d.ts)
++ Smart Cyrillic → Latin digraphs (Љубљана → Ljubljana, ЉУБЉАНА → LJUBLJANA)
++ Latin → Cyrillic with non-digraph exceptions (injekcija, konjugacija, nadživeti, podžanr)
++ HTML-safe transliteration (preserveHtml: true keeps <tags> and &entities; intact)
++ SEO slugify() for both scripts (đ → dj, č/ć → c, š → s, ž → z)
++ detectScript() helper returning "cyrillic" | "latin" | "mixed" | "neutral"
 ```
 
-## Usage
+## `$ cat usage.mjs`
 
 ```js
 import { toLatin, toCyrillic, slugify, detectScript } from "serbian-slug-translit";
@@ -40,25 +44,41 @@ detectScript("Београд");
 
 ### Options
 
-#### `toLatin(input, options?)`
-- `preserveHtml?: boolean` — keep HTML tags and entities untouched (default: `false`)
+- `toLatin(input, { preserveHtml })` — keeps HTML tags and entities untouched when `preserveHtml: true`
+- `toCyrillic(input, { preserveHtml, convertDj })` — optionally converts `dj` / `Dj` / `DJ` to `ђ` / `Ђ`
+- `slugify(input, { separator, lowercase, dj, maxLength })` — customize separator (`"-"`), `đ` mapping (`"dj"` or `"d"`), and max length
+- `detectScript(input)` — returns `"cyrillic" | "latin" | "mixed" | "neutral"`
 
-#### `toCyrillic(input, options?)`
-- `preserveHtml?: boolean` — keep HTML tags and entities untouched (default: `false`)
-- `convertDj?: boolean` — convert `dj` / `Dj` / `DJ` to `ђ` / `Ђ` (default: `false`)
+## `$ tree`
 
-#### `slugify(input, options?)`
-- `separator?: string` — word separator (default: `"-"`)
-- `lowercase?: boolean` — lowercase output (default: `true`)
-- `dj?: "dj" | "d"` — transliteration for `đ` / `Đ` (default: `"dj"`)
-- `maxLength?: number` — optional max length without trailing separator (default: `0`, unlimited)
+```text
+serbian-slug-translit/
+├── .github/
+│   ├── assets/header.svg       # animated terminal header
+│   └── workflows/ci.yml        # Node 20 & 22 test workflow
+├── dist/
+│   ├── index.mjs               # ES module build
+│   ├── index.cjs               # CommonJS build
+│   └── index.d.ts              # TypeScript declarations
+├── scripts/
+│   └── build.js                # generates ESM, CJS, and .d.ts into dist/
+├── src/
+│   ├── index.mjs               # core transliteration, slugify & script detection
+│   └── index.d.ts              # TypeScript types
+├── test/
+│   └── index.test.js           # Node test runner suite (6 tests)
+├── CHANGELOG.md
+├── LICENSE                     # MIT
+└── package.json
+```
 
-## Development
+## `$ npm test`
 
 ```bash
+npm install serbian-slug-translit
 npm test
 ```
 
-## License
+---
 
-[MIT](LICENSE) © [Dušan Pudar](https://pudar.me)
+<sub>Built and maintained by <a href="https://pudar.me/">Dušan Pudar</a>, Web / Frontend Developer from Belgrade.</sub>
