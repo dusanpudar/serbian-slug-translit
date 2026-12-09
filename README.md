@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/assets/header.svg" width="880" alt="dusan@pudar.me terminal preview for serbian-slug-translit">
+<img src=".github/assets/header.svg" width="880" alt="serbian-slug-translit live terminal demo: toLatin, toCyrillic, slugify">
 
 <br><br>
 
@@ -24,37 +24,52 @@
 + detectScript() helper returning "cyrillic" | "latin" | "mixed" | "neutral"
 ```
 
-## `$ cat usage.mjs`
+## `$ cat examples.md`
 
-```js
-import { toLatin, toCyrillic, slugify, detectScript } from "serbian-slug-translit";
+| Function | Input | Output |
+|---|---|---|
+| `toLatin` | `Љубљана, Ђорђе, ЉУБЉАНА` | `Ljubljana, Đorđe, LJUBLJANA` |
+| `toCyrillic` | `injekcija, nadživeti, podžanr` | `инјекција, надживети, поджанр` |
+| `toCyrillic` (`convertDj: true`) | `Djordje` | `Ђорђе` |
+| `toLatin` (`preserveHtml: true`) | `<p>Здраво &amp; Београд</p>` | `<p>Zdravo &amp; Beograd</p>` |
+| `slugify` | `Ђурђевдан у Београду 2026!` | `djurdjevdan-u-beogradu-2026` |
+| `slugify` (`dj: "d"`) | `Đorđe` | `dorde` |
+| `detectScript` | `Београд / Belgrade` | `mixed` |
 
-toLatin("Љубљана, Ђорђе и Шумадија");
-// => "Ljubljana, Đorđe i Šumadija"
+## `$ cat api.d.ts`
 
-toCyrillic("Čestitamo, Đorđe! (injekcija)");
-// => "Честитамо, Ђорђе! (инјекција)"
+```ts
+export function toLatin(
+  input: string,
+  options?: { preserveHtml?: boolean }
+): string;
 
-slugify("Ђурђевдан у Београду 2026!");
-// => "djurdjevdan-u-beogradu-2026"
+export function toCyrillic(
+  input: string,
+  options?: { preserveHtml?: boolean; convertDj?: boolean }
+): string;
 
-detectScript("Београд");
-// => "cyrillic"
+export function slugify(
+  input: string,
+  options?: {
+    separator?: string; // default: "-"
+    lowercase?: boolean; // default: true
+    dj?: "dj" | "d"; // default: "dj"
+    maxLength?: number; // default: 0 (unlimited)
+  }
+): string;
+
+export function detectScript(
+  input: string
+): "cyrillic" | "latin" | "mixed" | "neutral";
 ```
-
-### Options
-
-- `toLatin(input, { preserveHtml })` — keeps HTML tags and entities untouched when `preserveHtml: true`
-- `toCyrillic(input, { preserveHtml, convertDj })` — optionally converts `dj` / `Dj` / `DJ` to `ђ` / `Ђ`
-- `slugify(input, { separator, lowercase, dj, maxLength })` — customize separator (`"-"`), `đ` mapping (`"dj"` or `"d"`), and max length
-- `detectScript(input)` — returns `"cyrillic" | "latin" | "mixed" | "neutral"`
 
 ## `$ tree`
 
 ```text
 serbian-slug-translit/
 ├── .github/
-│   ├── assets/header.svg       # animated terminal header
+│   ├── assets/header.svg       # animated terminal demo
 │   └── workflows/ci.yml        # Node 20 & 22 test workflow
 ├── dist/
 │   ├── index.mjs               # ES module build
