@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a bug or unexpected transliteration / slug output
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue! Please include an exact input/output example so it can be reproduced and added to the test suite.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior clearly.
+      placeholder: e.g. toCyrillic() converted a non-digraph word incorrectly.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Input & Output Example
+      description: Provide the exact input, actual output, and expected output.
+      value: |
+        ```js
+        // Input:
+        // Actual:
+        // Expected:
+        ```
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package Version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js Version
+      placeholder: e.g. 20.x / 22.x
+    validations:
+      required: false
