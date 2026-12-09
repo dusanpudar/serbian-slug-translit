@@ -19,6 +19,18 @@ const optMaxLength = document.getElementById("opt-max-length");
 
 let currentDj = "dj";
 let currentSeparator = "-";
+let currentRawCode = "";
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function tok(cls, text) {
+  return `<span class="${cls}">${escapeHtml(text)}</span>`;
+}
 
 function render() {
   const value = inputEl.value;
@@ -26,7 +38,9 @@ function render() {
   const convertDj = optConvertDj.checked;
   const maxLength = Math.max(0, Number.parseInt(optMaxLength.value || "0", 10) || 0);
 
-  scriptLabelEl.textContent = detectScript(value);
+  const script = detectScript(value);
+  scriptLabelEl.textContent = script;
+  scriptLabelEl.dataset.script = script;
   charCountEl.textContent = String(value.length);
 
   outLatinEl.textContent = toLatin(value, { preserveHtml });
@@ -37,11 +51,19 @@ function render() {
     maxLength,
   });
 
-  renderCodeSnippet(value, { preserveHtml, convertDj, dj: currentDj, separator: currentSeparator, maxLength });
+  renderCodeSnippet(value, {
+    preserveHtml,
+    convertDj,
+    dj: currentDj,
+    separator: currentSeparator,
+    maxLength,
+  });
+
+  syncActiveIndicators(value);
 }
 
 function renderCodeSnippet(value, opts) {
-  const escaped = JSON.stringify(value.length > 48 ? value.slice(0, 48) + "..." : value);
+  const escaped = JSON.stringify(value.length > 44 ? value.slice(0, 44) + "..." : value);
   const latinOpt = opts.preserveHtml ? ", { preserveHtml: true }" : "";
 
   const cyrFlags = [];
@@ -55,7 +77,7 @@ function renderCodeSnippet(value, opts) {
   if (opts.maxLength > 0) slugFlags.push(`maxLength: ${opts.maxLength}`);
   const slugOpt = slugFlags.length ? `, { ${slugFlags.join(", ")} }` : "";
 
-  liveCodeEl.textContent =
+  currentRawCode =
 `import {
   toLatin,
   toCyrillic,
@@ -67,27 +89,43 @@ const text = ${escaped};
 toLatin(text${latinOpt});
 toCyrillic(text${cyrOpt});
 slugify(text${slugOpt});`;
+
+  const formatCall = (fnName, optStr) =>
+    `${tok("tok-fn", fnName)}${tok("tok-pun", "(")}text${optStr ? tok("tok-pun", optStr) : ""}${tok("tok-pun", ");")}`;
+
+  liveCodeEl.innerHTML = [
+    `${tok("tok-kw", "import")} ${tok("tok-pun", "{")}`,
+    `  toLatin${tok("tok-pun", ",")}`,
+    `  toCyrillic${tok("tok-pun", ",")}`,
+    `  slugify${tok("tok-pun", ",")}`,
+    `${tok("tok-pun", "}")} ${tok("tok-kw", "from")} ${tok("tok-str", '"serbian-slug-translit"')}${tok("tok-pun", ";")}`,
+    "",
+    `${tok("tok-kw", "const")} text ${tok("tok-pun", "=")} ${tok("tok-str", escaped)}${tok("tok-pun", ";")}`,
+    "",
+    formatCall("toLatin", latinOpt),
+    formatCall("toCyrillic", cyrOpt),
+    formatCall("slugify", slugOpt),
+  ].join("\n");
 }
 
-function loadPreset(text, activeBtn) {
+function syncActiveIndicators(value) {
+  document.querySelectorAll(".tab-btn[data-preset]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.preset === value);
+  });
+  document.querySelectorAll(".rule-row[data-preset]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.preset === value);
+  });
+}
+
+function loadPreset(text) {
   inputEl.value = text;
   optPreserveHtml.checked = text.includes("<") && text.includes(">");
   optConvertDj.checked = text === "Djordje";
-
-  document.querySelectorAll(".tab-btn[data-preset]").forEach((btn) => {
-    btn.classList.toggle("is-active", btn === activeBtn);
-  });
-
   render();
   inputEl.focus();
 }
 
-inputEl.addEventListener("input", () => {
-  document.querySelectorAll(".tab-btn[data-preset]").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.preset === inputEl.value);
-  });
-  render();
-});
+inputEl.addEventListener("input", render);
 
 [optPreserveHtml, optConvertDj, optMaxLength].forEach((el) => {
   el.addEventListener("input", render);
@@ -111,11 +149,11 @@ document.querySelectorAll("[data-sep]").forEach((btn) => {
 });
 
 document.querySelectorAll("[data-preset]").forEach((btn) => {
-  btn.addEventListener("click", () => loadPreset(btn.dataset.preset || "", btn));
+  btn.addEventListener("click", () => loadPreset(btn.dataset.preset || ""));
 });
 
 document.getElementById("clear-btn").addEventListener("click", () => {
-  loadPreset("", null);
+  loadPreset("");
 });
 
 async function copyText(text, onSuccess) {
@@ -140,20 +178,28 @@ document.getElementById("copy-install").addEventListener("click", () => {
   });
 });
 
-document.querySelectorAll("[data-copy]").forEach((btn) => {
+function bindCopyLabel(btn, getText) {
+  const label = btn.querySelector("span") || btn;
   btn.addEventListener("click", () => {
-    const target = document.getElementById(btn.dataset.copy);
-    if (!target) return;
-    copyText(target.textContent || "", () => {
-      const original = btn.textContent;
-      btn.textContent = "Copied";
+    copyText(getText(), () => {
+      const original = label.textContent;
+      label.textContent = "Copied";
       btn.classList.add("copied");
       setTimeout(() => {
-        btn.textContent = original;
+        label.textContent = original;
         btn.classList.remove("copied");
       }, 1200);
     });
   });
+}
+
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  bindCopyLabel(btn, () => {
+    const target = document.getElementById(btn.dataset.copy);
+    return target ? target.textContent || "" : "";
+  });
 });
+
+bindCopyLabel(document.getElementById("copy-code-btn"), () => currentRawCode);
 
 render();
