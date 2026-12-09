@@ -154,10 +154,14 @@
               </div>
             </div>
 
-            <label class="control-inline control-length">
+            <div class="control-inline control-length">
               <span class="control-label"><code>max</code></span>
-              <input type="number" id="opt-max-length" value="0" min="0" max="200" aria-label="Max slug length (0 for unlimited)">
-            </label>
+              <div class="stepper" role="group" aria-label="Max slug length controls">
+                <button type="button" class="step-btn" id="step-dec" aria-label="Decrease max length">&minus;</button>
+                <input type="number" id="opt-max-length" value="0" min="0" max="200" aria-label="Max slug length (0 for unlimited)">
+                <button type="button" class="step-btn" id="step-inc" aria-label="Increase max length">+</button>
+              </div>
+            </div>
           </div>
         </div>
 
