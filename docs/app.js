@@ -132,6 +132,16 @@ inputEl.addEventListener("input", render);
   el.addEventListener("change", render);
 });
 
+function stepMaxLength(delta) {
+  const current = Math.max(0, Number.parseInt(optMaxLength.value || "0", 10) || 0);
+  const next = Math.min(200, Math.max(0, current + delta));
+  optMaxLength.value = String(next);
+  render();
+}
+
+document.getElementById("step-dec").addEventListener("click", () => stepMaxLength(-1));
+document.getElementById("step-inc").addEventListener("click", () => stepMaxLength(1));
+
 document.querySelectorAll("[data-dj]").forEach((btn) => {
   btn.addEventListener("click", () => {
     currentDj = btn.dataset.dj;
