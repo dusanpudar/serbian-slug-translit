@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>serbian-slug-translit — Live Playground</title>
+  <meta name="description" content="Interactive browser playground for Serbian Cyrillic ↔ Latin transliteration, HTML preservation, and SEO slug generation.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h1>serbian-slug-translit</h1>
+          <p class="subtitle">Zero-dependency Serbian Cyrillic &harr; Latin &amp; SEO slug playground</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Project links">
+        <a class="btn-link" href="https://github.com/dusanpudar/serbian-slug-translit" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn-link accent" href="https://pudar.me/" target="_blank" rel="noopener noreferrer">pudar.me</a>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="panel-head">
+          <div class="panel-title-row">
+            <h2 id="input-heading">Input Text</h2>
+            <span id="script-badge" class="badge" data-script="cyrillic">cyrillic</span>
+          </div>
+          <div class="presets" role="group" aria-label="Sample presets">
+            <button type="button" class="chip" data-preset="Љубљана, Ђорђе, ЉУБЉАНА">Digraphs</button>
+            <button type="button" class="chip" data-preset="injekcija, konjugacija, nadživeti, podžanr">Exceptions</button>
+            <button type="button" class="chip" data-preset="<p class=&quot;lead&quot;>Здраво &amp; добродошли у <strong>Београд</strong>!</p>">HTML</button>
+            <button type="button" class="chip" data-preset="Ђурђевдан у Београду 2026!">SEO Slug</button>
+            <button type="button" class="chip chip-ghost" id="clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <label class="sr-only" for="input-text">Text to transliterate</label>
+        <textarea
+          id="input-text"
+          rows="4"
+          spellcheck="false"
+          placeholder="Type or paste Serbian Cyrillic, Latin, or HTML..."
+        >Ђурђевдан у Београду 2026!</textarea>
+
+        <div class="options-bar" aria-label="Transliteration and slug options">
+          <label class="toggle">
+            <input type="checkbox" id="opt-preserve-html">
+            <span><code>preserveHtml</code></span>
+          </label>
+
+          <label class="toggle">
+            <input type="checkbox" id="opt-convert-dj">
+            <span><code>convertDj</code></span>
+          </label>
+
+          <label class="field">
+            <span><code>dj</code></span>
+            <select id="opt-dj">
+              <option value="dj" selected>dj</option>
+              <option value="d">d</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span><code>separator</code></span>
+            <input type="text" id="opt-separator" value="-" maxlength="3" aria-label="Slug separator">
+          </label>
+
+          <label class="field">
+            <span><code>maxLength</code></span>
+            <input type="number" id="opt-max-length" value="0" min="0" max="200" aria-label="Max slug length">
+          </label>
+        </div>
+      </section>
+
+      <section class="outputs" aria-label="Live outputs">
+        <article class="panel output-card">
+          <div class="panel-head">
+            <h2><code>toLatin()</code></h2>
+            <button type="button" class="copy-btn" data-copy="out-latin">Copy</button>
+          </div>
+          <pre id="out-latin" class="output-box"></pre>
+        </article>
+
+        <article class="panel output-card">
+          <div class="panel-head">
+            <h2><code>toCyrillic()</code></h2>
+            <button type="button" class="copy-btn" data-copy="out-cyrillic">Copy</button>
+          </div>
+          <pre id="out-cyrillic" class="output-box"></pre>
+        </article>
+
+        <article class="panel output-card output-card-wide">
+          <div class="panel-head">
+            <h2><code>slugify()</code></h2>
+            <button type="button" class="copy-btn" data-copy="out-slug">Copy</button>
+          </div>
+          <pre id="out-slug" class="output-box slug-box"></pre>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Zero runtime dependencies &middot; Runs 100% locally in your browser</span>
+      <a href="https://github.com/dusanpudar/serbian-slug-translit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

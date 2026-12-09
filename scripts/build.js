@@ -22,4 +22,9 @@ fs.writeFileSync(path.join(DIST, "index.cjs"), cjs);
 // TypeScript definitions
 fs.writeFileSync(path.join(DIST, "index.d.ts"), dts);
 
-console.log("built dist/index.mjs, dist/index.cjs, dist/index.d.ts");
+// Browser copy for GitHub Pages /docs playground
+const DOCS = path.join(ROOT, "docs");
+fs.mkdirSync(DOCS, { recursive: true });
+fs.writeFileSync(path.join(DOCS, "serbian-slug-translit.mjs"), src);
+
+console.log("built dist/index.mjs, dist/index.cjs, dist/index.d.ts, docs/serbian-slug-translit.mjs");

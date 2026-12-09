@@ -5,6 +5,7 @@
 <br><br>
 
 [![GitHub Repo](https://img.shields.io/badge/github-serbian--slug--translit-c5f467?style=for-the-badge&labelColor=17191c&logo=github&logoColor=c5f467)](https://github.com/dusanpudar/serbian-slug-translit)
+[![Live Playground](https://img.shields.io/badge/live%20demo-playground-c5f467?style=for-the-badge&labelColor=17191c)](https://dusanpudar.github.io/serbian-slug-translit/)
 [![CI](https://img.shields.io/github/actions/workflow/status/dusanpudar/serbian-slug-translit/ci.yml?branch=main&style=for-the-badge&labelColor=17191c&color=c5f467&label=tests)](https://github.com/dusanpudar/serbian-slug-translit/actions/workflows/ci.yml)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-c5f467?style=for-the-badge&labelColor=17191c)](package.json)
 [![Built by pudar.me](https://img.shields.io/badge/built%20by-pudar.me-c5f467?style=for-the-badge&labelColor=17191c)](https://pudar.me/)
@@ -75,6 +76,11 @@ serbian-slug-translit/
 │   ├── index.mjs               # ES module build
 │   ├── index.cjs               # CommonJS build
 │   └── index.d.ts              # TypeScript declarations
+├── docs/
+│   ├── index.html              # interactive HTML/CSS/JS live playground
+│   ├── style.css               # dark terminal theme
+│   ├── app.js                  # browser bindings & presets
+│   └── serbian-slug-translit.mjs
 ├── scripts/
 │   └── build.js                # generates ESM, CJS, and .d.ts into dist/
 ├── src/
