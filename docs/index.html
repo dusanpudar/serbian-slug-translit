@@ -3,113 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>serbian-slug-translit — Live Playground</title>
-  <meta name="description" content="Interactive browser playground for Serbian Cyrillic ↔ Latin transliteration, HTML preservation, and SEO slug generation.">
+  <title>serbian-slug-translit — Cyrillic, Latin &amp; SEO Slug Playground</title>
+  <meta name="description" content="Zero-dependency Serbian Cyrillic and Latin transliterator, HTML-safe converter, and SEO slug generator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <div class="brand">
-        <span class="dot" aria-hidden="true"></span>
-        <div>
-          <h1>serbian-slug-translit</h1>
-          <p class="subtitle">Zero-dependency Serbian Cyrillic &harr; Latin &amp; SEO slug playground</p>
+  <header class="site-header">
+    <div class="wrapper header-bar">
+      <a class="brand" href="./">
+        <span class="brand-name">serbian-slug-translit</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="install-pill" id="copy-install" title="Copy install command">
+          <span class="install-prompt">$</span>
+          <code>npm i serbian-slug-translit</code>
+          <span class="install-state" id="install-state">Copy</span>
+        </button>
+        <a class="nav-link" href="https://github.com/dusanpudar/serbian-slug-translit" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn-accent" href="https://pudar.me/" target="_blank" rel="noopener noreferrer">pudar.me</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrapper main">
+    <section class="intro">
+      <h1>Serbian Cyrillic &harr; Latin<br>&amp; SEO slug workbench.</h1>
+      <p class="intro-sub">
+        Handles title-case vs. uppercase digraphs (<code>Љубљана</code> / <code>ЉУБЉАНА</code>), non-digraph prefixes (<code>injekcija</code>, <code>nadživeti</code>), and HTML preservation with zero dependencies.
+      </p>
+    </section>
+
+    <section class="workbench" aria-label="Interactive transliteration workbench">
+      <div class="workbench-top">
+        <div class="sample-tabs" role="group" aria-label="Load example text">
+          <span class="tabs-label">Examples:</span>
+          <button type="button" class="tab-btn is-active" data-preset="Ђурђевдан у Београду 2026!">SEO Title</button>
+          <button type="button" class="tab-btn" data-preset="Љубљана, Ђорђе, ЉУБЉАНА, ЊУЈОРК">Digraphs</button>
+          <button type="button" class="tab-btn" data-preset="injekcija, konjugacija, nadživeti, podžanr">Exceptions</button>
+          <button type="button" class="tab-btn" data-preset="<p class=&quot;lead&quot;>Здраво &amp; добродошли у <strong>Београд</strong>!</p>">HTML</button>
+          <button type="button" class="tab-btn tab-clear" id="clear-btn">Clear</button>
+        </div>
+
+        <div class="input-meta">
+          <span class="meta-item">Script: <strong id="script-label">cyrillic</strong></span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span class="meta-item"><strong id="char-count">0</strong> chars</span>
         </div>
       </div>
-      <nav class="nav-links" aria-label="Project links">
-        <a class="btn-link" href="https://github.com/dusanpudar/serbian-slug-translit" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn-link accent" href="https://pudar.me/" target="_blank" rel="noopener noreferrer">pudar.me</a>
-      </nav>
-    </header>
 
-    <main class="workspace">
-      <section class="panel input-panel" aria-labelledby="input-heading">
-        <div class="panel-head">
-          <div class="panel-title-row">
-            <h2 id="input-heading">Input Text</h2>
-            <span id="script-badge" class="badge" data-script="cyrillic">cyrillic</span>
+      <div class="workbench-grid">
+        <div class="pane pane-input">
+          <div class="pane-label-row">
+            <label for="input-text" class="pane-label">Source text</label>
           </div>
-          <div class="presets" role="group" aria-label="Sample presets">
-            <button type="button" class="chip" data-preset="Љубљана, Ђорђе, ЉУБЉАНА">Digraphs</button>
-            <button type="button" class="chip" data-preset="injekcija, konjugacija, nadživeti, podžanr">Exceptions</button>
-            <button type="button" class="chip" data-preset="<p class=&quot;lead&quot;>Здраво &amp; добродошли у <strong>Београд</strong>!</p>">HTML</button>
-            <button type="button" class="chip" data-preset="Ђурђевдан у Београду 2026!">SEO Slug</button>
-            <button type="button" class="chip chip-ghost" id="clear-btn">Clear</button>
+          <textarea
+            id="input-text"
+            rows="6"
+            spellcheck="false"
+            placeholder="Type or paste Serbian Cyrillic, Latin, or HTML..."
+          >Ђурђевдан у Београду 2026!</textarea>
+
+          <div class="controls-grid" aria-label="Options">
+            <label class="switch-row">
+              <span class="switch-text">
+                <code>preserveHtml</code>
+                <small>Keep <code>&lt;tags&gt;</code> &amp; entities</small>
+              </span>
+              <input type="checkbox" id="opt-preserve-html" class="switch-input">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+
+            <label class="switch-row">
+              <span class="switch-text">
+                <code>convertDj</code>
+                <small>Map <code>dj</code> &rarr; <code>ђ</code></small>
+              </span>
+              <input type="checkbox" id="opt-convert-dj" class="switch-input">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+
+            <div class="control-group">
+              <span class="control-label"><code>dj</code> in slug</span>
+              <div class="segmented" role="group" aria-label="Slug dj mapping">
+                <button type="button" class="seg-btn is-active" data-dj="dj">dj</button>
+                <button type="button" class="seg-btn" data-dj="d">d</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label"><code>separator</code></span>
+              <div class="segmented" role="group" aria-label="Slug separator">
+                <button type="button" class="seg-btn is-active" data-sep="-">-</button>
+                <button type="button" class="seg-btn" data-sep="_">_</button>
+                <button type="button" class="seg-btn" data-sep=".">.</button>
+              </div>
+            </div>
+
+            <label class="control-group control-length">
+              <span class="control-label"><code>maxLength</code></span>
+              <input type="number" id="opt-max-length" value="0" min="0" max="200" aria-label="Max slug length (0 for unlimited)">
+            </label>
           </div>
         </div>
 
-        <label class="sr-only" for="input-text">Text to transliterate</label>
-        <textarea
-          id="input-text"
-          rows="4"
-          spellcheck="false"
-          placeholder="Type or paste Serbian Cyrillic, Latin, or HTML..."
-        >Ђурђевдан у Београду 2026!</textarea>
+        <div class="pane pane-output">
+          <div class="result-block result-slug">
+            <div class="result-head">
+              <span class="result-title"><code>slugify()</code> &mdash; SEO URL</span>
+              <button type="button" class="copy-link" data-copy="out-slug">Copy slug</button>
+            </div>
+            <div class="url-preview" title="Simulated URL preview">
+              <span class="url-origin">pudar.me/blog/</span><span id="out-slug" class="url-slug"></span>
+            </div>
+          </div>
 
-        <div class="options-bar" aria-label="Transliteration and slug options">
-          <label class="toggle">
-            <input type="checkbox" id="opt-preserve-html">
-            <span><code>preserveHtml</code></span>
-          </label>
+          <div class="result-block">
+            <div class="result-head">
+              <span class="result-title"><code>toLatin()</code></span>
+              <button type="button" class="copy-link" data-copy="out-latin">Copy</button>
+            </div>
+            <pre id="out-latin" class="result-value"></pre>
+          </div>
 
-          <label class="toggle">
-            <input type="checkbox" id="opt-convert-dj">
-            <span><code>convertDj</code></span>
-          </label>
-
-          <label class="field">
-            <span><code>dj</code></span>
-            <select id="opt-dj">
-              <option value="dj" selected>dj</option>
-              <option value="d">d</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span><code>separator</code></span>
-            <input type="text" id="opt-separator" value="-" maxlength="3" aria-label="Slug separator">
-          </label>
-
-          <label class="field">
-            <span><code>maxLength</code></span>
-            <input type="number" id="opt-max-length" value="0" min="0" max="200" aria-label="Max slug length">
-          </label>
+          <div class="result-block">
+            <div class="result-head">
+              <span class="result-title"><code>toCyrillic()</code></span>
+              <button type="button" class="copy-link" data-copy="out-cyrillic">Copy</button>
+            </div>
+            <pre id="out-cyrillic" class="result-value"></pre>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="outputs" aria-label="Live outputs">
-        <article class="panel output-card">
-          <div class="panel-head">
-            <h2><code>toLatin()</code></h2>
-            <button type="button" class="copy-btn" data-copy="out-latin">Copy</button>
-          </div>
-          <pre id="out-latin" class="output-box"></pre>
-        </article>
+    <section class="bottom-grid" aria-label="Code preview and edge-case rules">
+      <div class="subpanel">
+        <div class="subpanel-head">
+          <h2>Live JavaScript Call</h2>
+          <button type="button" class="copy-link" data-copy="live-code">Copy snippet</button>
+        </div>
+        <pre id="live-code" class="code-block"></pre>
+      </div>
 
-        <article class="panel output-card">
-          <div class="panel-head">
-            <h2><code>toCyrillic()</code></h2>
-            <button type="button" class="copy-btn" data-copy="out-cyrillic">Copy</button>
-          </div>
-          <pre id="out-cyrillic" class="output-box"></pre>
-        </article>
+      <div class="subpanel">
+        <div class="subpanel-head">
+          <h2>Edge Cases &amp; Rules</h2>
+          <span class="subpanel-hint">Click any row to test</span>
+        </div>
+        <div class="rules-list">
+          <button type="button" class="rule-row" data-preset="Љубљана, ЉУБЉАНА, Џеп, ЏЕП">
+            <span class="rule-kind">Digraph casing</span>
+            <span class="rule-ex"><code>Љубљана</code> &rarr; <code>Ljubljana</code><span class="rule-sep">&middot;</span><code>ЉУБЉАНА</code> &rarr; <code>LJUBLJANA</code></span>
+          </button>
+          <button type="button" class="rule-row" data-preset="injekcija, konjugacija, nadživeti, podžanr">
+            <span class="rule-kind">Non-digraph prefix</span>
+            <span class="rule-ex"><code>injekcija</code> &rarr; <code>инјекција</code><span class="rule-sep">&middot;</span><code>nadživeti</code> &rarr; <code>надживети</code></span>
+          </button>
+          <button type="button" class="rule-row" data-preset="Djordje">
+            <span class="rule-kind">Optional <code>convertDj</code></span>
+            <span class="rule-ex"><code>Djordje</code> &rarr; <code>Дјордје</code> (default) or <code>Ђорђе</code></span>
+          </button>
+          <button type="button" class="rule-row" data-preset="<a href=&quot;/beograd&quot;>Здраво &amp; Београд</a>">
+            <span class="rule-kind">HTML safe</span>
+            <span class="rule-ex">Keeps tags, attributes, and <code>&amp;entities;</code> intact</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <article class="panel output-card output-card-wide">
-          <div class="panel-head">
-            <h2><code>slugify()</code></h2>
-            <button type="button" class="copy-btn" data-copy="out-slug">Copy</button>
-          </div>
-          <pre id="out-slug" class="output-box slug-box"></pre>
-        </article>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>Zero runtime dependencies &middot; Runs 100% locally in your browser</span>
-      <a href="https://github.com/dusanpudar/serbian-slug-translit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
-    </footer>
-  </div>
+  <footer class="wrapper footer">
+    <span>MIT License &middot; Zero runtime dependencies</span>
+    <span>Built by <a href="https://pudar.me/" target="_blank" rel="noopener noreferrer">Dušan Pudar</a></span>
+  </footer>
 
   <script type="module" src="./app.js"></script>
 </body>
