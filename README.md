@@ -13,7 +13,7 @@ A pure JavaScript module with TypeScript declarations for bidirectional Serbian 
 ![TypeScript types included](https://img.shields.io/badge/types-included-C5F467?labelColor=17191C)
 ![License: MIT](https://img.shields.io/badge/license-MIT-F3F4F2?labelColor=17191C)
 
-[Live Playground](https://dusanpudar.github.io/serbian-slug-translit/) · [Changelog](./CHANGELOG.md) · [Security Policy](./SECURITY.md)
+[Live Playground](https://pudar.me/serbian-slug-translit/) · [Changelog](./CHANGELOG.md) · [Security Policy](./SECURITY.md)
 
 </div>
 
