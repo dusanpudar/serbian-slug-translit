@@ -147,13 +147,18 @@ export function slugify(input, options = {}) {
 
   if (lowercase) str = str.toLowerCase();
 
-  const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  str = str
-    .replace(/[^a-zA-Z0-9]+/g, separator)
-    .replace(new RegExp(`^${escapedSep}+|${escapedSep}+$`, "g"), "");
+  const sep = typeof separator === "string" ? separator : "-";
+  const escapedSep = sep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  str = str.replace(/[^a-zA-Z0-9]+/g, sep);
+  if (escapedSep) {
+    str = str.replace(new RegExp(`^${escapedSep}+|${escapedSep}+$`, "g"), "");
+  }
 
   if (maxLength > 0 && str.length > maxLength) {
-    str = str.slice(0, maxLength).replace(new RegExp(`${escapedSep}+$`, "g"), "");
+    str = str.slice(0, maxLength);
+    if (escapedSep) {
+      str = str.replace(new RegExp(`${escapedSep}+$`, "g"), "");
+    }
   }
 
   return str;
