@@ -178,7 +178,7 @@ async function copyText(text, onSuccess) {
 document.getElementById("copy-install").addEventListener("click", () => {
   const pill = document.getElementById("copy-install");
   const state = document.getElementById("install-state");
-  copyText("npm install serbian-slug-translit", () => {
+  copyText("npm install @dusanpudar/serbian-slug-translit", () => {
     pill.classList.add("copied");
     state.textContent = "Copied";
     setTimeout(() => {
