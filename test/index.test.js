@@ -48,6 +48,8 @@ test("slugify generates clean SEO slugs from Cyrillic and Latin", () => {
 test("slugify handles empty separator, regex-special separators, casing, and empty input", () => {
   assert.equal(slugify("Београд 2026!", { separator: "" }), "beograd2026");
   assert.equal(slugify("Београд 2026!", { separator: "", maxLength: 7 }), "beograd");
+  assert.equal(slugify("Београд Нови Сад", { separator: "--", maxLength: 8 }), "beograd");
+  assert.equal(slugify("Београд Нови Сад", { separator: "--", maxLength: 9 }), "beograd");
   assert.equal(slugify("Београд 2026!", { separator: "." }), "beograd.2026");
   assert.equal(slugify("Đorđe u Beogradu", { lowercase: false }), "Djordje-u-Beogradu");
   assert.equal(slugify("!!!"), "");

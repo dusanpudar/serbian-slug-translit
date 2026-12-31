@@ -158,6 +158,12 @@ export function slugify(input, options = {}) {
     str = str.slice(0, maxLength);
     if (escapedSep) {
       str = str.replace(new RegExp(`${escapedSep}+$`, "g"), "");
+      for (let len = sep.length - 1; len > 0; len--) {
+        if (str.endsWith(sep.slice(0, len))) {
+          str = str.slice(0, -len);
+          break;
+        }
+      }
     }
   }
 
